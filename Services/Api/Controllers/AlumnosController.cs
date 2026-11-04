@@ -17,9 +17,16 @@ public class AlumnosController : BaseApiController
     public async Task<IActionResult> ListarAlumnos()
     {
         var alumnos = await this.repository.ListarTodos();
+        alumnos.ForEach(x =>
+        {
+            if(!string.IsNullOrEmpty(x.Foto))
+            {
+                x.Foto = $"{FOTOS_ALUMNOS}{x.Foto}";
+            }
+        });
         return Ok(alumnos);
     }
-
+     
     [HttpGet("{numControl:long}")]
     public async Task<IActionResult> ObtenerDatosAlumno(long numControl)
     {
@@ -28,6 +35,13 @@ public class AlumnosController : BaseApiController
         {
             return NotFound($"No existe un alumno con número de control {numControl}");
         }
+
+        if (!string.IsNullOrEmpty(alumno.Foto))
+        {
+            alumno.Foto = $"{FOTOS_ALUMNOS}{alumno.Foto}";
+        }
+
+
         return Ok(alumno);
     }
 
@@ -54,11 +68,23 @@ public class AlumnosController : BaseApiController
         }
 
         //Validar que el archivo sea una imagen
+        var archivo = this.Request.Form.Files.First();
+        var ContentType = archivo.ContentType;
+        if(!ContentType.StartsWith("image"))
+        {
+            return BadRequest("Debe proporcionar un archivo de imagen");
+        }
 
-        //Almacenar el archivo 
-        
+        //Almacenar el archivo
         //Actualizar la foto del alumno
-        await this.repository.ActualizarFoto(numControl, "mi-foto-2.png");
+        string extensionArchivo = System.IO.Path.GetExtension(archivo.FileName);
+        using var fs = new FileStream($"wwwroot/fotos/alumnos/{numControl}{extensionArchivo}", FileMode.OpenOrCreate);
+        var stream = archivo.OpenReadStream();
+        stream.CopyTo(fs);
+
+        string extension = System.IO.Path.GetExtension(archivo.FileName);
+
+        await this.repository.ActualizarFoto(numControl, $"{numControl}{extension}");
 
         return NoContent();
     }
