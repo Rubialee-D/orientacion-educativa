@@ -86,7 +86,7 @@ public class AlumnosController : BaseApiController
 
         await this.repository.ActualizarFoto(numControl, $"{numControl}{extension}");
 
-        return NoContent();
+        return Ok(FOTOS_ALUMNOS + $"{numControl}{extension}");
     }
 
     [HttpDelete("{numControl:long}/foto")]
