@@ -22,6 +22,8 @@ function DatosAlumnoViewModel()
 
     this.init = () => {
         obtenerAlumno();
+
+        archivo.addEventListener("change", self.cambiarFoto);
     };
 
     this.eliminarFoto = async () => {
@@ -32,13 +34,14 @@ function DatosAlumnoViewModel()
 
         if(resp.ok){
             self.fotografia("");
+            self.fotografia("/imagenes/alumno.jpg");
         }
     };
 
-     this.init = () => {
-        obtenerAlumno();
-    };
-
+    this.abrirSelectorFoto = () => {
+        archivo.click();
+    }
+    
     this.cambiarFoto = async () => {
         if(!archivo.value){
             return;
@@ -55,7 +58,9 @@ function DatosAlumnoViewModel()
 
         if(resp.ok){
             const urlFoto = await resp.text();
-            self.fotografia(urlFoto);
+            const t = new Date().getTime();
+            self.fotografia(urlFoto + "?t=" + t);
+            archivo.value = "";
         }
     };
 
