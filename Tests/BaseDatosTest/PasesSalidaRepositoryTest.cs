@@ -17,7 +17,7 @@ public class PasesSalidaRepositoryTest
     public void Setup()
     {
         var configuration = new ConfigurationBuilder()
-            .SetBasePath(AppContext.BaseDirectory)
+            .SetBasePath(Directory.GetCurrentDirectory())
             .AddJsonFile("appsettings.json", false)
             .Build();
 
@@ -39,19 +39,19 @@ public class PasesSalidaRepositoryTest
     [TearDown]
     public void TearDown()
     {
-        if(this.serviceProvider is IDisposable disposable)
+        if (this.serviceProvider is IDisposable disposable)
         {
             disposable.Dispose();
         }
     }
-    
-    // 1.Listar pases de salida para un alumno existente
+
+    // 1. Listar pases de salida para un alumno existente
     [Test]
     public async Task ListarPasesAlumno()
     {
         var repository = this.serviceProvider.GetRequiredService<PaseSalidaRepository>();
         var list = await repository.ListarPasesAlumno(25328051050169);
-       int cantidadPasesEsperados = 2;
+        const int cantidadPasesEsperados = 3;
 
         int cantidadPasesObtenidos = list.Count;
 
@@ -59,12 +59,13 @@ public class PasesSalidaRepositoryTest
     }
 
     [Test]
-    public async Task ObtnerPase()
+    public async Task ObtenerPase()
     {
         var repository = this.serviceProvider.GetRequiredService<PaseSalidaRepository>();
         ObjectId id = ObjectId.Parse("6afc5df61f47bd3b4701ddc0");
         var pase = await repository.Consultar(id);
-        Assert.That(pase is not null, "No se encontro el pase con el ID proporcionado");                                                     
+
+        Assert.That(pase is not null, "No se encontró el pase con el ID proporcionado");
     }
 
     [Test]
@@ -72,8 +73,8 @@ public class PasesSalidaRepositoryTest
     {
         var repository = this.serviceProvider.GetRequiredService<PaseSalidaRepository>();
         PaseSalida pase = new PaseSalida();
-        pase.Carrera = "Electronica";
-        pase.Fecha = new DateTime(2026, 11, 1,9, 15, 0);
+        pase.Carrera = "Electrónica";
+        pase.Fecha = new DateTime(2026, 11, 1, 9, 15, 0);
         pase.Grupo = "E";
         pase.Motivo = "Cuestiones familiares";
         pase.NombreTutor = "Sr. Juan Avila";
@@ -81,12 +82,32 @@ public class PasesSalidaRepositoryTest
         pase.Parentesco = "Padre";
         pase.Semestre = 1;
         pase.Telefono = "722-123-4567";
-        
+
         await repository.InsertarPase(pase);
     }
 
+    [Test]
     public async Task Modificar()
     {
-        
+        var repository = this.serviceProvider.GetRequiredService<PaseSalidaRepository>();
+        PaseSalidaModificar pase = new PaseSalidaModificar();
+        pase.Id = ObjectId.Parse("6af25e2a3e395be9bca81b8e");
+        pase.Fecha = new DateTime(2026, 10, 30, 9, 15, 0);
+        pase.Motivo = "Cuestiones familiares";
+        pase.NombreTutor = "Sr. Juan Pérez";
+        pase.Parentesco = "Padre";
+        pase.Telefono = "8333334465";
+        pase.Comentarios = "El padre comentó que saldrían de viaje por las festividades del día de muertos";
+
+        await repository.ModificarPase(pase);
+    }
+
+    [Test]
+    public async Task Eliminar()
+    {
+        var repository = this.serviceProvider.GetRequiredService<PaseSalidaRepository>();
+        ObjectId id = ObjectId.Parse("6af25e2a3e395be9bca81b8e");
+
+        await repository.EliminarPase(id);
     }
 }
