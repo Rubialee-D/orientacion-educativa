@@ -31,7 +31,7 @@ public class PasesSalidaRepositoryTest
             return new MongoClient(settings.ConnectionString);
         });
 
-        services.AddTransient<PasesSalidaRepository>();
+        services.AddTransient<PaseSalidaRepository>();
 
         this.serviceProvider = services.BuildServiceProvider();
     }
@@ -49,7 +49,7 @@ public class PasesSalidaRepositoryTest
     [Test]
     public async Task ListarPasesAlumno()
     {
-        var repository = this.serviceProvider.GetRequiredService<PasesSalidaRepository>();
+        var repository = this.serviceProvider.GetRequiredService<PaseSalidaRepository>();
         var list = await repository.ListarPasesAlumno(25328051050169);
        int cantidadPasesEsperados = 2;
 
@@ -61,7 +61,7 @@ public class PasesSalidaRepositoryTest
     [Test]
     public async Task ObtnerPase()
     {
-        var repository = this.serviceProvider.GetRequiredService<PasesSalidaRepository>();
+        var repository = this.serviceProvider.GetRequiredService<PaseSalidaRepository>();
         ObjectId id = ObjectId.Parse("6afc5df61f47bd3b4701ddc0");
         var pase = await repository.Consultar(id);
         Assert.That(pase is not null, "No se encontro el pase con el ID proporcionado");                                                     
@@ -70,7 +70,7 @@ public class PasesSalidaRepositoryTest
     [Test]
     public async Task Insertar()
     {
-        var repository = this.serviceProvider.GetRequiredService<PasesSalidaRepository>();
+        var repository = this.serviceProvider.GetRequiredService<PaseSalidaRepository>();
         PaseSalida pase = new PaseSalida();
         pase.Carrera = "Electronica";
         pase.Fecha = new DateTime(2026, 11, 1,9, 15, 0);
@@ -82,7 +82,7 @@ public class PasesSalidaRepositoryTest
         pase.Semestre = 1;
         pase.Telefono = "722-123-4567";
         
-        await repository.Insertar(pase);
+        await repository.InsertarPase(pase);
     }
 
     public async Task Modificar()
