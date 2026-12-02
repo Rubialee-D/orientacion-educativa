@@ -6,7 +6,7 @@
                     </div>
                 </div>
                 <div class="card-body">
-                    <table class="table table-striped">
+                    <table class="table table-striped" data-bind="with: listadoPases">
                         <thead>
                             <tr>
                                 <th>Fecha</th>
@@ -23,6 +23,16 @@
                                 <td colspan="7">No hay registros para mostrar</td>
                             </tr>
                         </tbody>
+                        <tbody data-bind="foreach: registros">
+                        <tr>    
+                            <td data-bind="text: Fecha"></td>
+                            <td data-bind="text: NombreTutor"></td>
+                            <td data-bind="text: Parentesco"></td>
+                            <td data-bind="text: Telefono"></td>
+                            <td data-bind="text: Motivo"></td>
+                            <td data-bind="text: Comentarios"></td>
+                            <td></td>
+                        </tr>
                         </tbody>
                     </table>
                 </div>
