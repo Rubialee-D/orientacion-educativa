@@ -14,5 +14,10 @@ public class PaseSalida
     public string NombreTutor { get; set; } = string.Empty;
     public string Parentesco { get; set; } = string.Empty;
     public string Motivo { get; set; } = string.Empty;
-    public string? Comentarios { get; set; } = string.Empty;
+    public string? Comentarios { get; set; }
+
+    public string IdRegistro
+    {
+        get { return this.Id.ToString(); }
+    }
 }
