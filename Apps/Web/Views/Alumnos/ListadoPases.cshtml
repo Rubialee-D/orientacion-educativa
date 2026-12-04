@@ -1,4 +1,4 @@
- <div class="card">
+<div class="card">
                 <div class="card-header d-flex justify-content-between align-items-center">
                     <div class="h5">Pases de Salida</div>
                     <div>
@@ -18,7 +18,8 @@
                                 <th></th>
                             </tr>
                         </thead>
-                        <tbody>
+                        
+                        <tbody data-bind="if: registros().length == 0">
                             <tr>
                                 <td colspan="7">No hay registros para mostrar</td>
                             </tr>
